@@ -458,15 +458,15 @@
       <select id="network">
         <option value="custom">— vlastní cena —</option>
         <optgroup label="Doma">
-          <option value="home_d27d_nt" data-price="3.5" data-power="6.9" data-type="ac" data-grace="9999" data-fee="0">Vestel doma · D27d NT (noc)</option>
-          <option value="home_d27d_vt" data-price="5.5" data-power="6.9" data-type="ac" data-grace="9999" data-fee="0">Vestel doma · D27d VT (den)</option>
-          <option value="home_vestel_11" data-price="3.5" data-power="11" data-type="ac" data-grace="9999" data-fee="0">Vestel doma · 11 kW (po SW upgrade)</option>
+          <option value="home_d27d_nt" data-price="3.5" data-power="6.9" data-type="ac" data-grace="9999" data-fee="0">Vestel doma · D27d NT (noc) · odhad</option>
+          <option value="home_d27d_vt" data-price="5.5" data-power="6.9" data-type="ac" data-grace="9999" data-fee="0">Vestel doma · D27d VT (den) · odhad</option>
+          <option value="home_vestel_11" data-price="3.5" data-power="11" data-type="ac" data-grace="9999" data-fee="0">Vestel doma · 11 kW (po SW upgrade) · odhad</option>
         </optgroup>
         <optgroup label="AC veřejné">
           <option value="teplarny_ac" data-price="8.3" data-power="22" data-type="ac" data-grace="240" data-fee="1">Teplárny Brno · registrovaný AC</option>
           <option value="pre_start_ac" data-price="9.0" data-power="22" data-type="ac" data-grace="180" data-fee="1">PRE Point START · AC</option>
           <option value="eon_ac_den" data-price="9.5" data-power="22" data-type="ac" data-grace="480" data-fee="2">E.ON Drive · AC Sk.1 den</option>
-          <option value="eon_ac_noc" data-price="8.0" data-power="22" data-type="ac" data-grace="480" data-fee="2">E.ON Drive · AC Sk.1 noc</option>
+          <option value="eon_ac_noc" data-price="8.0" data-power="22" data-type="ac" data-grace="480" data-fee="0">E.ON Drive · AC Sk.1 noc</option>
           <option value="futurego_ac" data-price="9.9" data-power="22" data-type="ac" data-grace="480" data-fee="2" data-post-charge-grace="10">Futurego Basic · AC</option>
           <option value="innogy_ac" data-price="9.9" data-power="22" data-type="ac" data-grace="480" data-fee="2">innogy · AC registrovaný</option>
           <option value="mol_ac" data-price="8.3" data-power="22" data-type="ac" data-grace="30" data-fee="0.5">MOL Plugee · NORMAL registrovaný</option>
@@ -475,16 +475,16 @@
           <option value="teplarny_dc1" data-price="10.5" data-power="50" data-type="dc" data-grace="60" data-fee="1">Teplárny Brno · DC Špitálka/Cimburkova</option>
           <option value="teplarny_dc2" data-price="12.5" data-power="50" data-type="dc" data-grace="60" data-fee="1">Teplárny Brno · DC Vaňkovka/Olympia/Šumavská</option>
           <option value="eon_dc_sk1_den" data-price="9.5" data-power="100" data-type="dc" data-grace="120" data-fee="2">E.ON Drive · DC Sk.1 den (do 100 kW)</option>
-          <option value="eon_dc_sk1_noc" data-price="8.0" data-power="100" data-type="dc" data-grace="120" data-fee="2">E.ON Drive · DC Sk.1 noc (do 100 kW)</option>
+          <option value="eon_dc_sk1_noc" data-price="8.0" data-power="100" data-type="dc" data-grace="120" data-fee="0">E.ON Drive · DC Sk.1 noc (do 100 kW)</option>
           <option value="pre_start_dc" data-price="12.0" data-power="100" data-type="dc" data-grace="60" data-fee="2">PRE Point START · DC</option>
           <option value="futurego_dc" data-price="12.9" data-power="100" data-type="dc" data-grace="90" data-fee="2" data-post-charge-grace="10">Futurego Basic · DC</option>
           <option value="innogy_dc" data-price="12.9" data-power="100" data-type="dc" data-grace="90" data-fee="2">innogy · DC registrovaný</option>
           <option value="mol_dc" data-price="13.0" data-power="99" data-type="dc" data-grace="30" data-fee="0.5">MOL Plugee · RAPID registrovaný</option>
         </optgroup>
         <optgroup label="UFC ≥150 kW">
-          <option value="orlen" data-price="11.0" data-power="300" data-type="dc" data-grace="" data-fee="">Orlen Charge · UFC jednotná sazba</option>
+          <option value="orlen" data-price="" data-power="300" data-type="dc" data-grace="" data-fee="">ORLEN Charge · zadej cenu ze stojanu</option>
           <option value="shell" data-price="15.0" data-power="180" data-type="dc" data-grace="" data-fee="">Shell Recharge · UFC jednotná sazba</option>
-          <option value="mol_ufc" data-price="14.0" data-power="150" data-type="dc" data-grace="30" data-fee="0.5">MOL Plugee · ULTRA registrovaný</option>
+          <option value="mol_ufc" data-price="14.0" data-power="150" data-type="dc" data-grace="30" data-fee="0.5">MOL Plugee · ULTRA ≥100 kW (registrovaný)</option>
           <option value="eon_ufc_sk2_den" data-price="13.0" data-power="200" data-type="dc" data-grace="60" data-fee="2">E.ON Drive · UFC Sk.2 den</option>
           <option value="eon_ufc_sk2_noc" data-price="10.0" data-power="200" data-type="dc" data-grace="60" data-fee="2">E.ON Drive · UFC Sk.2 noc</option>
           <option value="eon_ufc_sk3_den" data-price="16.9" data-power="350" data-type="dc" data-grace="30" data-fee="2">E.ON Drive · UFC Sk.3 den</option>
@@ -492,7 +492,7 @@
           <option value="pre_start_ufc" data-price="14.0" data-power="350" data-type="dc" data-grace="30" data-fee="2">PRE Point START · UFC</option>
           <option value="futurego_ufc" data-price="15.9" data-power="350" data-type="dc" data-grace="45" data-fee="2" data-post-charge-grace="10">Futurego Basic · UFC</option>
           <option value="innogy_ufc" data-price="12.9" data-power="350" data-type="dc" data-grace="30" data-fee="2">innogy · UFC registrovaný</option>
-          <option value="ionity" data-price="19.95" data-power="350" data-type="dc" data-grace="" data-fee="">Ionity Direct · ad-hoc</option>
+          <option value="ionity" data-price="21.0" data-power="350" data-type="dc" data-grace="60" data-fee="2.44">IONITY Direct · od 21 Kč/kWh</option>
         </optgroup>
       </select>
     </div>
@@ -526,6 +526,10 @@
     <div>
       <label>Doba po dobití (min)</label>
       <input type="text" inputmode="decimal" id="dwellAfter" value="0">
+    </div>
+    <div id="startTimeField" hidden>
+      <label for="startTime">Začátek nabíjení (místní čas)</label>
+      <input type="time" id="startTime" value="12:00">
     </div>
   </div>
 </div>
@@ -600,8 +604,8 @@
   Baterie 73 kWh netto · DC křivka kalibrovaná podle <a href="https://fdrive.cz/clanky/hyundai-stejne-rychly-jako-porsche-vyzkouseli-jsme-nabijeni-ioniqu-5-7435" target="_blank">testu fdrive.cz</a> (peak 222 kW @ 45 % SOC, BMS pauza okolo 83 %).<br>
   Spotřeba z <a href="https://fdrive.cz/clanky/test-jaka-je-spotreba-hyundai-ioniq-5-v-beznem-provozu-zaostreno-na-spotrebu-8037" target="_blank">testu fdrive.cz</a> (624 km, RWD 73 kWh, letní podmínky 16–24 °C).<br>
   <b>Teplotní korekce:</b> upraví spotřebu (zima +25 %, mráz +40 %) a čas DC nabíjení (studená baterka má nižší peak).<br>
-  <b>Idle fee:</b> volné minuty počítané od začátku session. Doba po dobití = jak dlouho zůstaneš zaparkovaný po skončení nabíjení.<br>
-  Ceny dle veřejných ceníků k 17. 5. 2026 (Shell Recharge + MOL Plugee doplněny 27. 5. 2026) · Před cestou ověř v aplikaci poskytovatele.
+  <b>Časové poplatky:</b> výpočet používá pravidla zvoleného tarifu. Doba po dobití je čas, kdy vozidlo dál blokuje stojan. Odhad nezahrnuje roaming ani zvláštní parkovné.<br>
+  Veřejné ceníky ověřeny 16. 12. 2026; domácí ceny jsou odhady · Před cestou ověř v aplikaci poskytovatele.
 </div>
 
 </div>
@@ -676,8 +680,12 @@ function setToUnit(unit) {
 function onNetworkChange() {
   const sel = document.getElementById('network');
   const opt = sel.options[sel.selectedIndex];
+  const timed = /^(eon_|teplarny_)/.test(opt.value) || opt.value === 'ionity';
+  document.getElementById('startTimeField').hidden = !timed;
+  if (timed) document.getElementById('startTime').value = opt.value.endsWith('_noc') ? '21:00' : '12:00';
   document.getElementById('idleGraceLabel').textContent =
-    opt.dataset.postChargeGrace !== undefined ? 'Volné min při nabíjení' : 'Volné min do idle';
+    opt.dataset.postChargeGrace !== undefined || /^(mol_|teplarny_)/.test(opt.value)
+      ? 'Volné min při nabíjení' : 'Volné min do časového poplatku';
   if (opt.value === 'custom') {
     calc();
     return;
@@ -1011,6 +1019,33 @@ function startedMinutesOver(minutes, grace) {
   return Math.max(0, Math.ceil(minutes - grace - 1e-9));
 }
 
+function timeInMinutes(value) {
+  const match = /^(\d{2}):(\d{2})$/.exec(value ?? '');
+  return match && +match[1] < 24 && +match[2] < 60 ? +match[1] * 60 + +match[2] : NaN;
+}
+
+function clockMinutesBetween(from, to, start, end) {
+  if (to <= from) return 0;
+  let minutes = 0;
+  for (let day = Math.floor(from / 1440); day <= Math.floor(to / 1440); day++) {
+    minutes += Math.max(0, Math.min(to, day * 1440 + end) - Math.max(from, day * 1440 + start));
+  }
+  return minutes;
+}
+
+function daytimeEnergy(profile, start) {
+  let kwh = 0;
+  const samples = profile.samples;
+  if (!samples) return NaN;
+  for (let i = 1; i < samples.length; i++) {
+    const a = start + samples[i - 1].cumulativeHours * 60;
+    const b = start + samples[i].cumulativeHours * 60;
+    if (b > a) kwh += (samples[i].cumulativeKwh - samples[i - 1].cumulativeKwh)
+      * clockMinutesBetween(a, b, 480, 1200) / (b - a);
+  }
+  return kwh;
+}
+
 function calc() {
   const fromRaw = parseNum(document.getElementById('fromValue').value);
   const toRaw = parseNum(document.getElementById('toValue').value);
@@ -1025,7 +1060,7 @@ function calc() {
 
   const fromPctMaybe = isNaN(fromRaw) ? NaN : (fromUnit === 'pct' ? fromRaw : (fromRaw / BATTERY_KWH) * 100);
 
-  if (isNaN(fromRaw) || isNaN(toRaw) || isNaN(power) || isNaN(price)) {
+  if (![fromRaw, toRaw, power].every(Number.isFinite) || power <= 0) {
     document.getElementById('energy').textContent = '—';
     document.getElementById('time').textContent = '—';
     document.getElementById('cost').textContent = '—';
@@ -1066,7 +1101,7 @@ function calc() {
   }
 
   const energyKwh = ((toPct - fromPct) / 100) * BATTERY_KWH;
-  const energyCost = energyKwh * price;
+  let energyCost = energyKwh * price;
   const profile = type === 'ac'
     ? acChargingProfile(fromPct, toPct, power)
     : dcChargingProfile(fromPct, toPct, power);
@@ -1074,43 +1109,93 @@ function calc() {
   const avgPower = energyKwh / hours;
   const chargingMin = hours * 60;
 
-  // Idle fee
+  // Tarifní pravidla (ověřeno 16. 12. 2026): sazby vlastních sítí, ne roaming.
   const graceMin = parseNum(document.getElementById('idleGrace').value);
-  const feePerMin = parseNum(document.getElementById('idleFee').value);
-  const dwellMin = parseNum(document.getElementById('dwellAfter').value);
-  const dwell = isNaN(dwellMin) ? 0 : Math.max(0, dwellMin);
+  let feePerMin = parseNum(document.getElementById('idleFee').value);
+  const dwell = Math.max(0, parseNum(document.getElementById('dwellAfter').value) || 0);
   const network = document.getElementById('network');
-  const postChargeGrace = parseNum(network.options[network.selectedIndex].dataset.postChargeGrace);
+  const opt = network.options[network.selectedIndex];
+  const tariff = opt.value;
+  const eonRates = {
+    eon_ac: [9.5, 8], eon_dc_sk1: [9.5, 8],
+    eon_ufc_sk2: [13, 10], eon_ufc_sk3: [16.9, 12]
+  };
+  const eonKey = tariff.replace(/_(den|noc)$/, '');
+  const rates = eonRates[eonKey];
+  const eonGroup1 = /^(eon_ac|eon_dc_sk1)$/.test(eonKey);
+  const brno = tariff.startsWith('teplarny_');
+  const mol = tariff.startsWith('mol_');
+  const ionity = tariff === 'ionity';
+  const postChargeGrace = parseNum(opt.dataset.postChargeGrace);
   const separateClocks = !isNaN(postChargeGrace);
+  const timed = !!rates || brno || ionity;
+  const start = timeInMinutes(document.getElementById('startTime').value);
+  const sessionMin = chargingMin + dwell;
   let idleFee = 0;
   let idleMinChargeable = 0;
-  if (!isNaN(graceMin) && !isNaN(feePerMin) && feePerMin > 0) {
-    // Futurego Basic: the charging threshold and the post-charge grace are independent.
-    idleMinChargeable = separateClocks
-      ? startedMinutesOver(chargingMin, graceMin) + startedMinutesOver(dwell, postChargeGrace)
-      : Math.max(0, chargingMin + dwell - graceMin);
-    idleFee = idleMinChargeable * feePerMin;
+  let mixedEnergyPrice = false;
+  const tariffNeedsStart = timed && !Number.isFinite(start);
+  const manualEonPrice = rates && price !== parseNum(opt.dataset.price);
+
+  if (rates && !tariffNeedsStart && !manualEonPrice) {
+    const dayKwh = daytimeEnergy(profile, start);
+    if (Number.isFinite(dayKwh)) {
+      energyCost = dayKwh * rates[0] + (energyKwh - dayKwh) * rates[1];
+      mixedEnergyPrice = clockMinutesBetween(start, start + chargingMin, 480, 1200) > 1e-8
+        && clockMinutesBetween(start, start + chargingMin, 480, 1200) < chargingMin - 1e-8;
+    }
   }
+  if (!tariffNeedsStart && Number.isFinite(graceMin) && Number.isFinite(feePerMin)) {
+    if (separateClocks) {
+      idleMinChargeable = startedMinutesOver(chargingMin, graceMin) + startedMinutesOver(dwell, postChargeGrace);
+    } else if (brno) {
+      // Poplatek vzniká dřívějším dosažením limitu nebo koncem nabíjení, jen v denním okně.
+      const eligible = clockMinutesBetween(start + Math.min(chargingMin, graceMin), start + sessionMin, 420, 1140);
+      idleMinChargeable = startedMinutesOver(eligible, 0);
+    } else if (mol) {
+      idleMinChargeable = startedMinutesOver(chargingMin, graceMin);
+    } else if (eonGroup1) {
+      // Noc je zdarma, i když relace překročí volné minuty. Denní část je 2 Kč/min.
+      const eligible = clockMinutesBetween(start + graceMin, start + sessionMin, 480, 1200);
+      if (feePerMin === parseNum(opt.dataset.fee)) feePerMin = 2;
+      idleMinChargeable = eligible;
+    } else if (ionity) {
+      if (start >= 360 && start < 1320) idleMinChargeable = Math.max(0, sessionMin - graceMin);
+    } else if (tariff.startsWith('innogy_')) {
+      idleMinChargeable = startedMinutesOver(sessionMin, graceMin);
+    } else {
+      idleMinChargeable = Math.max(0, sessionMin - graceMin);
+    }
+    idleFee = Math.max(0, idleMinChargeable * feePerMin);
+    if (ionity) idleFee = Math.min(1219.5, idleFee);
+  }
+  const averagePrice = energyCost / energyKwh;
+  const displayedRate = averagePrice.toFixed(2).replace('.', ',') + ' Kč/kWh' + (mixedEnergyPrice ? ' (průměr den/noc)' : '');
+  const feeUnknown = !Number.isFinite(graceMin) || !Number.isFinite(feePerMin);
+  const energyPriceUnknown = !Number.isFinite(energyCost);
   const totalCost = energyCost + idleFee;
 
   document.getElementById('energy').textContent = energyKwh.toFixed(1) + ' kWh';
   document.getElementById('energySub').textContent = fromPct.toFixed(0) + '% → ' + toPct.toFixed(0) + '%';
   document.getElementById('time').textContent = formatTime(hours);
   document.getElementById('timeSub').textContent = '⌀ ' + avgPower.toFixed(1) + ' kW' + (currentTemp !== 'summer' ? ' · ' + TEMP_PROFILES[currentTemp].label.split(' ')[0] : '');
-  document.getElementById('cost').textContent = Math.round(totalCost) + ' Kč';
-  if (idleFee > 0) {
-    document.getElementById('costSub').textContent = 'energie ' + Math.round(energyCost) + ' + idle ' + Math.round(idleFee) + ' Kč (' + idleMinChargeable.toFixed(0) + ' min × ' + feePerMin.toFixed(2).replace('.', ',') + ')';
-  } else if (isNaN(graceMin) || isNaN(feePerMin)) {
-    document.getElementById('costSub').textContent = price.toFixed(2).replace('.', ',') + ' Kč/kWh · idle ?';
+  document.getElementById('cost').textContent = energyPriceUnknown || tariffNeedsStart ? '—' : Math.round(totalCost) + ' Kč';
+  if (energyPriceUnknown) {
+    document.getElementById('costSub').textContent = 'Zadej cenu za kWh pro výpočet.';
+  } else if (tariffNeedsStart) {
+    document.getElementById('costSub').textContent = 'Zadej čas začátku pro výpočet.';
+  } else if (idleFee > 0) {
+    document.getElementById('costSub').textContent = 'energie ' + Math.round(energyCost) + ' + idle ' + Number(idleFee.toFixed(2)).toString().replace('.', ',') + ' Kč'
+      + (ionity && idleFee === 1219.5 ? ' (strop)' : ' (' + Number(idleMinChargeable.toFixed(2)) + ' min × ' + feePerMin.toFixed(2).replace('.', ',') + ')');
   } else {
-    document.getElementById('costSub').textContent = price.toFixed(2).replace('.', ',') + ' Kč/kWh · idle 0';
+    document.getElementById('costSub').textContent = displayedRate + (feeUnknown ? ' · idle ?' : ' · idle 0');
   }
 
   renderPowerChart(fromPct, toPct, power, type);
   renderTimeChart(profile, fromPct, toPct);
   document.getElementById('timeChartCaption').textContent =
     'Z ' + fromPct.toFixed(0) + ' % do ' + toPct.toFixed(0) + ' % za ' + formatTime(hours) + ' (' + (type === 'ac' ? 'AC' : 'DC') + ', ' + power + ' kW' + (currentTemp !== 'summer' ? ', ' + TEMP_PROFILES[currentTemp].label : '') + ').';
-  renderRange(toPct, totalCost);
+  renderRange(toPct, tariffNeedsStart ? NaN : totalCost);
   renderPlanner(fromPct);
   updateBatteryViz(fromPct, toPct);
 
@@ -1127,7 +1212,7 @@ function calc() {
   if (type === 'dc' && power < 50) {
     warningBox.innerHTML = '<div class="warning">DC s výkonem &lt; 50 kW je neobvyklé — zkontroluj typ stojanu.</div>';
   }
-  if (!isNaN(graceMin) && !isNaN(feePerMin) && feePerMin > 0) {
+  if (!timed && !mol && !feeUnknown && feePerMin > 0) {
     const bufferAfterCharging = graceMin - chargingMin;
     if (bufferAfterCharging < 0) {
       warningBox.innerHTML += '<div class="warning">⏱️ Samotné nabíjení (' + Math.round(chargingMin) + ' min) překračuje volné minuty (' + graceMin + '). Idle se účtuje už během nabíjení.</div>';
@@ -1138,9 +1223,17 @@ function calc() {
   if (separateClocks && !isNaN(feePerMin) && feePerMin > 0) {
     infoBox.innerHTML += '<div class="info">⏱️ Po dobití běží samostatná lhůta: prvních ' + postChargeGrace + ' min bez poplatku, potom ' + feePerMin + ' Kč/min.</div>';
   }
-  if (isNaN(graceMin) || isNaN(feePerMin)) {
-    infoBox.innerHTML += '<div class="info">ℹ️ Idle poplatek u této sítě není zveřejněn — ověř v aplikaci poskytovatele.</div>';
+  if (rates) {
+    infoBox.innerHTML += '<div class="info">E.ON Drive (registrovaný): den 8–20 h, noc 20–8 h. '
+      + (manualEonPrice ? 'Použita ručně zadaná cena za kWh.' : 'Cena se při změně pásma přepočítá podle energie nabité v každém pásmu.')
+      + (eonGroup1 ? ' U skupiny 1 se v noci časový poplatek neúčtuje.' : '') + '</div>';
   }
+  if (brno) infoBox.innerHTML += '<div class="info">Teplárny Brno: časový poplatek jen 7–19 h, po skončení nabíjení nebo vyčerpání volných minut.</div>';
+  if (mol) infoBox.innerHTML += '<div class="info">MOL Plugee: časový poplatek od 31. minuty pouze do ukončení nabíjení. Cenu ověř pro vybraný konektor.</div>';
+  if (ionity) infoBox.innerHTML += '<div class="info">IONITY Direct: cena a případný poplatek se mohou lišit podle stojanu. Odhad používá 60 min zdarma při startu 6–22 h a strop 1 219,50 Kč.</div>';
+  if (tariff === 'orlen') infoBox.innerHTML += '<div class="info">ORLEN Charge: ověř cenu a případný časový poplatek na stojanu. Bez zadané ceny počítáme jen čas a energii.</div>';
+  else if (feeUnknown) infoBox.innerHTML += '<div class="info">ℹ️ Časový poplatek nemáme ověřený. Zkontroluj ho u poskytovatele.</div>';
+  if (tariff.startsWith('home_')) infoBox.innerHTML += '<div class="info">Domácí cena je odhad. Uprav ji podle smlouvy nebo faktury.</div>';
   if (currentTemp === 'frost' && type === 'dc') {
     infoBox.innerHTML += '<div class="info">🥶 Studená baterka = nižší peak výkon. Pre-conditioning (nahřátí baterky před nabíječkou v navigaci) výrazně zkrátí čas — Ioniq 5 to po SW aktualizaci umí.</div>';
   }
@@ -1159,7 +1252,7 @@ function initTripMode() {
 
 function init() {
   initTripMode();
-  ['fromValue','toValue','power','price','idleGrace','idleFee','dwellAfter','tripDistance','tripReserve'].forEach(id => {
+  ['fromValue','toValue','power','price','idleGrace','idleFee','dwellAfter','startTime','tripDistance','tripReserve'].forEach(id => {
     const el = document.getElementById(id);
     el.addEventListener('input', calc);
     el.addEventListener('change', calc);
