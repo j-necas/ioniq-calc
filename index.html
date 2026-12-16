@@ -467,7 +467,7 @@
           <option value="pre_start_ac" data-price="9.0" data-power="22" data-type="ac" data-grace="180" data-fee="1">PRE Point START · AC</option>
           <option value="eon_ac_den" data-price="9.5" data-power="22" data-type="ac" data-grace="480" data-fee="2">E.ON Drive · AC Sk.1 den</option>
           <option value="eon_ac_noc" data-price="8.0" data-power="22" data-type="ac" data-grace="480" data-fee="2">E.ON Drive · AC Sk.1 noc</option>
-          <option value="futurego_ac" data-price="9.9" data-power="22" data-type="ac" data-grace="480" data-fee="2">Futurego Basic · AC</option>
+          <option value="futurego_ac" data-price="9.9" data-power="22" data-type="ac" data-grace="480" data-fee="2" data-post-charge-grace="10">Futurego Basic · AC</option>
           <option value="innogy_ac" data-price="9.9" data-power="22" data-type="ac" data-grace="480" data-fee="2">innogy · AC registrovaný</option>
           <option value="mol_ac" data-price="8.3" data-power="22" data-type="ac" data-grace="30" data-fee="0.5">MOL Plugee · NORMAL registrovaný</option>
         </optgroup>
@@ -477,7 +477,7 @@
           <option value="eon_dc_sk1_den" data-price="9.5" data-power="100" data-type="dc" data-grace="120" data-fee="2">E.ON Drive · DC Sk.1 den (do 100 kW)</option>
           <option value="eon_dc_sk1_noc" data-price="8.0" data-power="100" data-type="dc" data-grace="120" data-fee="2">E.ON Drive · DC Sk.1 noc (do 100 kW)</option>
           <option value="pre_start_dc" data-price="12.0" data-power="100" data-type="dc" data-grace="60" data-fee="2">PRE Point START · DC</option>
-          <option value="futurego_dc" data-price="12.9" data-power="100" data-type="dc" data-grace="90" data-fee="2">Futurego Basic · DC</option>
+          <option value="futurego_dc" data-price="12.9" data-power="100" data-type="dc" data-grace="90" data-fee="2" data-post-charge-grace="10">Futurego Basic · DC</option>
           <option value="innogy_dc" data-price="12.9" data-power="100" data-type="dc" data-grace="90" data-fee="2">innogy · DC registrovaný</option>
           <option value="mol_dc" data-price="13.0" data-power="99" data-type="dc" data-grace="30" data-fee="0.5">MOL Plugee · RAPID registrovaný</option>
         </optgroup>
@@ -490,7 +490,7 @@
           <option value="eon_ufc_sk3_den" data-price="16.9" data-power="350" data-type="dc" data-grace="30" data-fee="2">E.ON Drive · UFC Sk.3 den</option>
           <option value="eon_ufc_sk3_noc" data-price="12.0" data-power="350" data-type="dc" data-grace="30" data-fee="2">E.ON Drive · UFC Sk.3 noc</option>
           <option value="pre_start_ufc" data-price="14.0" data-power="350" data-type="dc" data-grace="30" data-fee="2">PRE Point START · UFC</option>
-          <option value="futurego_ufc" data-price="15.9" data-power="350" data-type="dc" data-grace="45" data-fee="2">Futurego Basic · UFC</option>
+          <option value="futurego_ufc" data-price="15.9" data-power="350" data-type="dc" data-grace="45" data-fee="2" data-post-charge-grace="10">Futurego Basic · UFC</option>
           <option value="innogy_ufc" data-price="12.9" data-power="350" data-type="dc" data-grace="30" data-fee="2">innogy · UFC registrovaný</option>
           <option value="ionity" data-price="19.95" data-power="350" data-type="dc" data-grace="" data-fee="">Ionity Direct · ad-hoc</option>
         </optgroup>
@@ -516,7 +516,7 @@
   </div>
   <div class="row">
     <div>
-      <label>Volné min do idle</label>
+      <label id="idleGraceLabel" for="idleGrace">Volné min do idle</label>
       <input type="text" inputmode="decimal" id="idleGrace" value="60" placeholder="—">
     </div>
     <div>
@@ -676,6 +676,8 @@ function setToUnit(unit) {
 function onNetworkChange() {
   const sel = document.getElementById('network');
   const opt = sel.options[sel.selectedIndex];
+  document.getElementById('idleGraceLabel').textContent =
+    opt.dataset.postChargeGrace !== undefined ? 'Volné min při nabíjení' : 'Volné min do idle';
   if (opt.value === 'custom') {
     calc();
     return;
@@ -1004,6 +1006,11 @@ function applyTripTarget(pct) {
   document.getElementById('toValue').scrollIntoView({ behavior: 'smooth', block: 'center' });
 }
 
+function startedMinutesOver(minutes, grace) {
+  // Avoid billing a whole minute for floating-point noise at a threshold.
+  return Math.max(0, Math.ceil(minutes - grace - 1e-9));
+}
+
 function calc() {
   const fromRaw = parseNum(document.getElementById('fromValue').value);
   const toRaw = parseNum(document.getElementById('toValue').value);
@@ -1072,11 +1079,16 @@ function calc() {
   const feePerMin = parseNum(document.getElementById('idleFee').value);
   const dwellMin = parseNum(document.getElementById('dwellAfter').value);
   const dwell = isNaN(dwellMin) ? 0 : Math.max(0, dwellMin);
+  const network = document.getElementById('network');
+  const postChargeGrace = parseNum(network.options[network.selectedIndex].dataset.postChargeGrace);
+  const separateClocks = !isNaN(postChargeGrace);
   let idleFee = 0;
   let idleMinChargeable = 0;
   if (!isNaN(graceMin) && !isNaN(feePerMin) && feePerMin > 0) {
-    const totalSessionMin = chargingMin + dwell;
-    idleMinChargeable = Math.max(0, totalSessionMin - graceMin);
+    // Futurego Basic: the charging threshold and the post-charge grace are independent.
+    idleMinChargeable = separateClocks
+      ? startedMinutesOver(chargingMin, graceMin) + startedMinutesOver(dwell, postChargeGrace)
+      : Math.max(0, chargingMin + dwell - graceMin);
     idleFee = idleMinChargeable * feePerMin;
   }
   const totalCost = energyCost + idleFee;
@@ -1119,9 +1131,12 @@ function calc() {
     const bufferAfterCharging = graceMin - chargingMin;
     if (bufferAfterCharging < 0) {
       warningBox.innerHTML += '<div class="warning">⏱️ Samotné nabíjení (' + Math.round(chargingMin) + ' min) překračuje volné minuty (' + graceMin + '). Idle se účtuje už během nabíjení.</div>';
-    } else if (bufferAfterCharging < 15 && type === 'dc') {
+    } else if (!separateClocks && bufferAfterCharging < 15 && type === 'dc') {
       infoBox.innerHTML += '<div class="info">⏱️ Po dokončení máš jen ~' + Math.round(bufferAfterCharging) + ' min než začne idle ' + feePerMin + ' Kč/min. Odjeď hned.</div>';
     }
+  }
+  if (separateClocks && !isNaN(feePerMin) && feePerMin > 0) {
+    infoBox.innerHTML += '<div class="info">⏱️ Po dobití běží samostatná lhůta: prvních ' + postChargeGrace + ' min bez poplatku, potom ' + feePerMin + ' Kč/min.</div>';
   }
   if (isNaN(graceMin) || isNaN(feePerMin)) {
     infoBox.innerHTML += '<div class="info">ℹ️ Idle poplatek u této sítě není zveřejněn — ověř v aplikaci poskytovatele.</div>';
