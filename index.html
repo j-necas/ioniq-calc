@@ -499,7 +499,7 @@
   </div>
   <div class="row">
     <div>
-      <label>Výkon nabíječky (kW)</label>
+      <label for="power">Jmenovitý výkon konektoru (kW)</label>
       <input type="text" inputmode="decimal" id="power" value="50">
     </div>
     <div>
@@ -526,6 +526,10 @@
     <div>
       <label>Doba po dobití (min)</label>
       <input type="text" inputmode="decimal" id="dwellAfter" value="0">
+    </div>
+    <div id="tariffDateField" hidden>
+      <label for="tariffDate">Datum začátku nabíjení (ČR)</label>
+      <input type="date" id="tariffDate">
     </div>
     <div id="startTimeField" hidden>
       <label for="startTime">Začátek nabíjení (místní čas)</label>
@@ -677,9 +681,54 @@ function setToUnit(unit) {
   calc();
 }
 
+const JANUARY_TARIFF_DATE = '2027-01-01';
+const pragueDateFormat = new Intl.DateTimeFormat('sv-SE', {
+  timeZone: 'Europe/Prague', year: 'numeric', month: '2-digit', day: '2-digit'
+});
+let tariffDateOverride = '';
+const tariffManual = { price: false, idleGrace: false };
+
+function januaryTariff(date = tariffDateOverride || pragueDateFormat.format(new Date())) {
+  return date >= JANUARY_TARIFF_DATE;
+}
+
+function futuregoBand(power, january) {
+  const low = january ? 49 : 50, high = january ? 149 : 150;
+  return power < low ? 0 : power < high ? 1 : 2;
+}
+
+function futuregoOccupancy(charging, dwell, grace, postGrace, january) {
+  const post = startedMinutesOver(dwell, postGrace);
+  const primary = startedMinutesOver(january ? charging + dwell : charging, grace);
+  // In January both triggers cover the end of the session; estimate one fee per minute.
+  return january ? Math.max(primary, post) : primary + post;
+}
+
+function refreshDatedTariff() {
+  const sel = document.getElementById('network');
+  const opt = sel.options[sel.selectedIndex];
+  const futurego = opt.value.startsWith('futurego_');
+  const brnoAC = opt.value === 'teplarny_ac';
+  if (!futurego && !brnoAC) return;
+  const date = document.getElementById('tariffDate');
+  if (date && !tariffDateOverride) date.value = pragueDateFormat.format(new Date());
+  const january = januaryTariff();
+  if (futurego) {
+    const power = parseNum(document.getElementById('power').value);
+    const band = futuregoBand(Number.isFinite(power) && power > 0 ? power : Number(opt.dataset.power), january);
+    if (!tariffManual.price) document.getElementById('price').value = (january ? [11,14,17] : [9.9,12.9,15.9])[band];
+    if (!tariffManual.idleGrace) document.getElementById('idleGrace').value = [480,90,45][band];
+    document.getElementById('idleGraceLabel').textContent = january ? 'Volné min od začátku relace' : 'Volné min při nabíjení';
+  } else if (!tariffManual.price) {
+    document.getElementById('price').value = january ? 9.5 : 8.3;
+  }
+}
+
 function onNetworkChange() {
   const sel = document.getElementById('network');
   const opt = sel.options[sel.selectedIndex];
+  tariffManual.price = tariffManual.idleGrace = false;
+  document.getElementById('tariffDateField').hidden = !(opt.value.startsWith('futurego_') || opt.value === 'teplarny_ac');
   const timed = /^(eon_|teplarny_)/.test(opt.value) || opt.value === 'ionity';
   document.getElementById('startTimeField').hidden = !timed;
   if (timed) document.getElementById('startTime').value = opt.value.endsWith('_noc') ? '21:00' : '12:00';
@@ -695,6 +744,7 @@ function onNetworkChange() {
   document.getElementById('connectorType').value = opt.dataset.type;
   document.getElementById('idleGrace').value = opt.dataset.grace || '';
   document.getElementById('idleFee').value = opt.dataset.fee || '';
+  refreshDatedTariff();
   calc();
 }
 
@@ -1047,6 +1097,7 @@ function daytimeEnergy(profile, start) {
 }
 
 function calc() {
+  refreshDatedTariff();
   const fromRaw = parseNum(document.getElementById('fromValue').value);
   const toRaw = parseNum(document.getElementById('toValue').value);
   const power = parseNum(document.getElementById('power').value);
@@ -1128,6 +1179,7 @@ function calc() {
   const ionity = tariff === 'ionity';
   const postChargeGrace = parseNum(opt.dataset.postChargeGrace);
   const separateClocks = !isNaN(postChargeGrace);
+  const futuregoJanuary = tariff.startsWith('futurego_') && januaryTariff();
   const timed = !!rates || brno || ionity;
   const start = timeInMinutes(document.getElementById('startTime').value);
   const sessionMin = chargingMin + dwell;
@@ -1147,7 +1199,7 @@ function calc() {
   }
   if (!tariffNeedsStart && Number.isFinite(graceMin) && Number.isFinite(feePerMin)) {
     if (separateClocks) {
-      idleMinChargeable = startedMinutesOver(chargingMin, graceMin) + startedMinutesOver(dwell, postChargeGrace);
+      idleMinChargeable = futuregoOccupancy(chargingMin, dwell, graceMin, postChargeGrace, futuregoJanuary);
     } else if (brno) {
       // Poplatek vzniká dřívějším dosažením limitu nebo koncem nabíjení, jen v denním okně.
       const eligible = clockMinutesBetween(start + Math.min(chargingMin, graceMin), start + sessionMin, 420, 1140);
@@ -1220,7 +1272,9 @@ function calc() {
       infoBox.innerHTML += '<div class="info">⏱️ Po dokončení máš jen ~' + Math.round(bufferAfterCharging) + ' min než začne idle ' + feePerMin + ' Kč/min. Odjeď hned.</div>';
     }
   }
-  if (separateClocks && !isNaN(feePerMin) && feePerMin > 0) {
+  if (futuregoJanuary) {
+    infoBox.innerHTML += '<div class="info">Futurego Basic: pásmo určuje jmenovitý výkon konektoru (&lt;49, 49 až &lt;149, ≥149 kW). Časový poplatek od vyčerpání limitu relace nebo po 10 min od dobití. Odhad při překryvu počítá poplatek jen jednou.</div>';
+  } else if (separateClocks && !isNaN(feePerMin) && feePerMin > 0) {
     infoBox.innerHTML += '<div class="info">⏱️ Po dobití běží samostatná lhůta: prvních ' + postChargeGrace + ' min bez poplatku, potom ' + feePerMin + ' Kč/min.</div>';
   }
   if (rates) {
@@ -1254,9 +1308,19 @@ function init() {
   initTripMode();
   ['fromValue','toValue','power','price','idleGrace','idleFee','dwellAfter','startTime','tripDistance','tripReserve'].forEach(id => {
     const el = document.getElementById(id);
-    el.addEventListener('input', calc);
-    el.addEventListener('change', calc);
-    el.addEventListener('keyup', calc);
+    const update = () => {
+      if (id === 'price' || id === 'idleGrace') tariffManual[id] = true;
+      if (id === 'power') refreshDatedTariff();
+      calc();
+    };
+    el.addEventListener('input', update);
+    el.addEventListener('change', update);
+    el.addEventListener('keyup', id === 'price' || id === 'idleGrace' ? calc : update);
+  });
+  document.getElementById('tariffDate').addEventListener('change', event => {
+    tariffDateOverride = event.target.value;
+    refreshDatedTariff();
+    calc();
   });
   document.getElementById('connectorType').addEventListener('change', calc);
   document.getElementById('network').addEventListener('change', onNetworkChange);
@@ -1276,3 +1340,4 @@ if (document.readyState === 'loading') {
 
 </body>
 </html>
+
