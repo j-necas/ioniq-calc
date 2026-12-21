@@ -27,6 +27,7 @@ const context = vm.createContext({ document });
 const run = (s) => vm.runInContext(s, context);
 run(html.match(/<script>([\s\S]*?)<\/script>/)[1]);
 run(`
+  tariffDateOverride = '2026-12-31';
   let testMinutes = 25;
   dcChargingProfile = acChargingProfile = () => ({totalHours: testMinutes / 60});
   renderPowerChart = renderTimeChart = renderRange = renderPlanner = updateBatteryViz = () => {};
@@ -52,4 +53,32 @@ feeCase('futurego_ac', 481, 10, 2);
 // A different tariff mode retains the previous session-based calculation.
 feeCase('custom', 475, 8, 6);
 assert.doesNotMatch(nodes.infoBox.innerHTML, /samostatná lhůta/);
-console.log('8 futurego and custom tariff checks passed');
+assert.equal(run("pragueDateFormat.format(new Date('2026-12-31T22:59Z'))"), '2026-12-31');
+assert.equal(run("pragueDateFormat.format(new Date('2026-12-31T23:00Z'))"), '2027-01-01');
+run("tariffDateOverride = '2027-01-01'");
+feeCase('futurego_ufc', 44, 5, 8);
+feeCase('futurego_ufc', 45, 10, 20);
+feeCase('futurego_ufc', 25, 10, 0);
+feeCase('futurego_ufc', 25, 20, 20);
+feeCase('futurego_ufc', 44, 20, 38); // One occupancy fee per minute in the estimate.
+for (const [power, price, grace] of [[48.9,11,480],[49,14,90],[148.9,14,90],[149,17,45]]) {
+  nodes.power.value = String(power);
+  run('calc()');
+  assert.equal(Number(nodes.price.value), price);
+  assert.equal(Number(nodes.idleGrace.value), grace);
+}
+nodes.price.value = '18';
+run('tariffManual.price = true; calc()');
+assert.equal(Number(nodes.price.value), 18);
+run("tariffDateOverride = '2026-12-31'; onNetworkChange()");
+nodes.power.value = '149';
+run('calc()');
+assert.equal(Number(nodes.price.value), 12.9);
+assert.equal(Number(nodes.idleGrace.value), 90);
+nodes.network.selectedIndex = options.findIndex(o => o.value === 'teplarny_ac');
+run('onNetworkChange()');
+assert.equal(Number(nodes.price.value), 8.3);
+run("tariffDateOverride = '2027-01-01'; calc()");
+assert.equal(Number(nodes.price.value), 9.5);
+console.log('Futurego and Brno tariff, date and power checks passed');
+
